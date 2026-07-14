@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy Birthday! 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background music — starts once the correct PIN is entered
+       (browser autoplay policy requires a real user gesture first) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/audio/belong-together.mp3" type="audio/mpeg">
+  </audio>
+  <button id="music-toggle" class="music-toggle" aria-label="Toggle music" title="Toggle music">
+    🔊
+  </button>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SCENE 1 — Photo Booth + PIN Dialer
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="scene active" id="scene-1">
+    <!-- Floating confetti background -->
+    <div class="confetti-bg" aria-hidden="true">
+      <span>🎈</span><span>⭐</span><span>🎀</span><span>✨</span>
+      <span>🌸</span><span>🎊</span><span>💛</span><span>🎈</span>
+      <span>⭐</span><span>🎀</span><span>✨</span><span>🌸</span>
+    </div>
+
+    <div class="s1-left">
+      <div class="photo-booth">
+        <div class="booth-label">📸 Photo Booth</div>
+        <div class="booth-frame">
+          <img
+            src="assets/images/birthday-cake.jpg"
+            alt="Birthday Photo"
+            class="booth-main-photo"
+            loading="lazy"
+          >
+          <div class="booth-strip">
+            <img src="assets/images/night-rooftop.jpg" alt="Memory 1" loading="lazy">
+            <img src="assets/images/sunglasses-1.jpg" alt="Memory 2" loading="lazy" style="object-position: top;">
+            <img src="assets/images/trophy-college.jpg" alt="Memory 3" loading="lazy">
+          </div>
+        </div>
+        <div class="booth-sticker">🌟 Birthday Edition 🌟</div>
+      </div>
+    </div>
+
+    <div class="s1-divider" aria-hidden="true"></div>
+
+    <div class="s1-right">
+      <div class="dialer-wrap">
+        <div class="dialer-icon">🔐</div>
+        <h2 class="dialer-heading">Secret Code</h2>
+        <p class="dialer-sub">Dial the magic number to unlock your surprise!</p>
+
+        <div class="pin-display" id="pin-display" role="status" aria-label="PIN entry">
+          <div class="pin-dot" id="dot-0"></div>
+          <div class="pin-dot" id="dot-1"></div>
+          <div class="pin-dot" id="dot-2"></div>
+          <div class="pin-dot" id="dot-3"></div>
+        </div>
+
+        <div class="keypad" role="group" aria-label="Number keypad">
+          <button class="key" data-digit="1" aria-label="1">1</button>
+          <button class="key" data-digit="2" aria-label="2">2</button>
+          <button class="key" data-digit="3" aria-label="3">3</button>
+          <button class="key" data-digit="4" aria-label="4">4</button>
+          <button class="key" data-digit="5" aria-label="5">5</button>
+          <button class="key" data-digit="6" aria-label="6">6</button>
+          <button class="key" data-digit="7" aria-label="7">7</button>
+          <button class="key" data-digit="8" aria-label="8">8</button>
+          <button class="key" data-digit="9" aria-label="9">9</button>
+          <button class="key key-clear" id="key-clear" aria-label="Delete">⌫</button>
+          <button class="key" data-digit="0" aria-label="0">0</button>
+          <button class="key key-enter" id="key-enter" aria-label="Confirm">✓</button>
+        </div>
+
+        <p class="dialer-hint" id="dialer-hint" role="alert"></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SCENE 2 — Countdown + Loading Marquee
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="scene" id="scene-2">
+    <div class="s2-inner">
+      <!-- Countdown phase -->
+      <div id="s2-countdown">
+        <div class="countdown-ring"></div>
+        <div class="countdown-num" id="countdown-num">5</div>
+        <p class="countdown-label">Get ready…</p>
+      </div>
+
+      <!-- Loading phase (hidden until countdown ends) -->
+      <div id="s2-loading" style="display:none;">
+        <div class="balloons-row" aria-hidden="true">
+          <span class="balloon">🎈</span>
+          <span class="balloon b2">🎀</span>
+          <span class="balloon b3">🎈</span>
+          <span class="balloon b4">✨</span>
+        </div>
+        <p class="loading-headline">Loading your birthday surprise…</p>
+        <div class="marquee-track">
+          <div class="marquee-inner">
+            🎉 Something magical is on its way &nbsp;&nbsp; ✨ Getting everything ready just for you &nbsp;&nbsp;
+            🎂 Almost there, hold on tight &nbsp;&nbsp; 🌟 Today is YOUR day &nbsp;&nbsp;
+            🎊 One moment of magic, coming right up &nbsp;&nbsp; 💛 You deserve all of this and more &nbsp;&nbsp;
+            🎉 Something magical is on its way &nbsp;&nbsp; ✨ Getting everything ready just for you &nbsp;&nbsp;
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SCENE 3 — Quote + Start Button
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="scene" id="scene-3">
+    <div class="s3-inner">
+      <div class="quote-top-deco" aria-hidden="true">✨ &nbsp; 🎈 &nbsp; ✨</div>
+
+      <div class="quote-card">
+        <div class="quote-open-mark" aria-hidden="true">"</div>
+        <div class="quote-star" aria-hidden="true">🌟</div>
+        <blockquote class="quote-text">
+          Another year older, another year more wonderful.<br>
+          You have this rare gift of making everyone around you feel seen,
+          heard, and celebrated — and today, the whole universe is
+          returning the favour.
+        </blockquote>
+        <p class="quote-credit">— From someone lucky enough to call you a friend 💛</p>
+      </div>
+
+      <div class="quote-bottom-deco" aria-hidden="true">🎊 &nbsp; 🎂 &nbsp; 🎊</div>
+
+      <button class="start-btn" id="start-btn">
+        <span>Start the Surprise</span>
+        <span class="start-btn-icon" aria-hidden="true">✨</span>
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SCENE 4 — Cake, Candles, Blow & Swipe
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="scene" id="scene-4">
+    <div class="s4-inner">
+      <h2 class="cake-heading" id="cake-heading">🎂 Make a Wish!</h2>
+      <p class="cake-sub" id="cake-sub">Blow out the candles to make it come true…</p>
+
+      <!-- Character + Cake unit -->
+      <div class="char-cake-unit">
+
+        <!-- SVG Character -->
+        <svg class="character-svg" viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Party hat -->
+          <polygon points="100,2 70,55 130,55" fill="#FF6B9D" stroke="#E05585" stroke-width="1.5"/>
+          <circle cx="100" cy="2" r="5" fill="#FFD700"/>
+          <line x1="70" y1="55" x2="130" y2="55" stroke="#FFD700" stroke-width="3"/>
+          <!-- Pompom on hat -->
+          <circle cx="100" cy="2" r="8" fill="#FFD700" opacity="0.8"/>
+          <!-- Head -->
+          <circle cx="100" cy="90" r="42" fill="#FFCBA4" stroke="#E8A87C" stroke-width="2"/>
+          <!-- Hair -->
+          <path d="M58 75 Q62 40 100 35 Q138 40 142 75" fill="#6B3A2A" stroke="none"/>
+          <!-- Eyes -->
+          <ellipse cx="84" cy="85" rx="7" ry="8" fill="white"/>
+          <ellipse cx="116" cy="85" rx="7" ry="8" fill="white"/>
+          <circle cx="86" cy="87" r="4" fill="#2D2D2D"/>
+          <circle cx="118" cy="87" r="4" fill="#2D2D2D"/>
+          <!-- Shine in eyes -->
+          <circle cx="88" cy="85" r="1.5" fill="white"/>
+          <circle cx="120" cy="85" r="1.5" fill="white"/>
+          <!-- Blush -->
+          <ellipse cx="72" cy="98" rx="10" ry="7" fill="#FFB5C8" opacity="0.7"/>
+          <ellipse cx="128" cy="98" rx="10" ry="7" fill="#FFB5C8" opacity="0.7"/>
+          <!-- Smile -->
+          <path d="M84 104 Q100 118 116 104" stroke="#C97A5A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Teeth -->
+          <path d="M88 107 Q100 114 112 107" fill="white" stroke="none"/>
+          <!-- Body -->
+          <rect x="62" y="128" width="76" height="80" rx="18" fill="#7EC8E3" stroke="#5BA5C0" stroke-width="2"/>
+          <!-- Collar detail -->
+          <path d="M80 128 Q100 145 120 128" fill="white" opacity="0.5"/>
+          <!-- Left arm (extended to hold cake plate) -->
+          <path d="M62 148 Q30 155 20 165" stroke="#FFCBA4" stroke-width="18" stroke-linecap="round" fill="none"/>
+          <!-- Right arm (extended) -->
+          <path d="M138 148 Q170 155 180 165" stroke="#FFCBA4" stroke-width="18" stroke-linecap="round" fill="none"/>
+          <!-- Left hand -->
+          <circle cx="20" cy="165" r="12" fill="#FFCBA4" stroke="#E8A87C" stroke-width="2"/>
+          <!-- Right hand -->
+          <circle cx="180" cy="165" r="12" fill="#FFCBA4" stroke="#E8A87C" stroke-width="2"/>
+          <!-- Legs -->
+          <rect x="72" y="204" width="22" height="55" rx="11" fill="#2D5AA0" stroke="#1D3F7A" stroke-width="2"/>
+          <rect x="106" y="204" width="22" height="55" rx="11" fill="#2D5AA0" stroke="#1D3F7A" stroke-width="2"/>
+          <!-- Shoes -->
+          <ellipse cx="83" cy="259" rx="20" ry="10" fill="#3D2B1F"/>
+          <ellipse cx="117" cy="259" rx="20" ry="10" fill="#3D2B1F"/>
+        </svg>
+
+        <!-- Cake (positioned on top of the character's hands area) -->
+        <div class="cake-box" id="cake-box">
+          <!-- Plate -->
+          <div class="cake-plate"></div>
+
+          <!-- Candles layer -->
+          <div class="candles-row" id="candles-row">
+            <div class="candle-unit" id="cu-0">
+              <div class="flame" id="fl-0">
+                <div class="flame-inner"></div>
+              </div>
+              <div class="candle-body pink-c"></div>
+            </div>
+            <div class="candle-unit" id="cu-1">
+              <div class="flame" id="fl-1">
+                <div class="flame-inner"></div>
+              </div>
+              <div class="candle-body gold-c"></div>
+            </div>
+            <div class="candle-unit" id="cu-2">
+              <div class="flame" id="fl-2">
+                <div class="flame-inner"></div>
+              </div>
+              <div class="candle-body purple-c"></div>
+            </div>
+            <div class="candle-unit" id="cu-3">
+              <div class="flame" id="fl-3">
+                <div class="flame-inner"></div>
+              </div>
+              <div class="candle-body teal-c"></div>
+            </div>
+          </div>
+
+          <!-- Frosting drips -->
+          <div class="frosting-top">
+            <div class="drip d1"></div>
+            <div class="drip d2"></div>
+            <div class="drip d3"></div>
+            <div class="drip d4"></div>
+            <div class="drip d5"></div>
+          </div>
+
+          <!-- Top cake layer -->
+          <div class="cake-layer layer-top">
+            <span class="layer-deco">♥ ♥ ♥</span>
+          </div>
+
+          <!-- Bottom cake layer -->
+          <div class="cake-layer layer-bot">
+            <span class="layer-deco">★ ★ ★</span>
+          </div>
+
+          <!-- Swipe cut overlay (enabled after candles blown) -->
+          <div class="cut-overlay" id="cut-overlay">
+            <div class="cut-line-anim" id="cut-line-anim"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mic status bar -->
+      <div class="mic-bar" id="mic-bar">
+        <span class="mic-icon" id="mic-icon">🎤</span>
+        <div class="mic-waves" id="mic-waves">
+          <div class="mw mw1"></div>
+          <div class="mw mw2"></div>
+          <div class="mw mw3"></div>
+          <div class="mw mw4"></div>
+          <div class="mw mw5"></div>
+        </div>
+        <span id="mic-label">Listening… blow on the candles!</span>
+      </div>
+
+      <!-- Swipe prompt (shown after candles out) -->
+      <div class="swipe-prompt" id="swipe-prompt" style="display:none;">
+        <p>👆 Swipe anywhere to cut the cake!</p>
+        <div class="swipe-anim" aria-hidden="true">⟶</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SCENE 5 — Fireworks Celebration
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="scene" id="scene-5">
+    <canvas id="fw-canvas"></canvas>
+    <div class="s5-content">
+      <div class="fw-top-emoji" aria-hidden="true">🎊</div>
+      <h1 class="fw-title">Happy Birthday!</h1>
+      <div class="fw-bot-emoji" aria-hidden="true">🎉</div>
+      <p class="fw-sub">May every wish you made come true ✨</p>
+      <button class="next-btn" id="next-btn">
+        See Our Memories &nbsp; →
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SCENE 6 — Sweet Moments + Message
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="scene scene-scroll" id="scene-6">
+    <div class="s6-inner">
+      <h1 class="memories-title">💕 Sweet Moments</h1>
+      <p class="memories-sub">A glimpse of our beautiful journey together</p>
+
+      <div class="memories-grid">
+        <div class="mem-card">
+          <img src="assets/images/mountains.jpg" alt="Memory 1" loading="lazy">
+          <div class="mem-caption">Those laughs we shared 😄</div>
+        </div>
+        <div class="mem-card">
+          <img src="assets/images/forest-trail.jpg" alt="Memory 2" loading="lazy">
+          <div class="mem-caption">Adventures together 🌟</div>
+        </div>
+        <div class="mem-card">
+          <img src="assets/images/mountain.jpg" alt="Memory 3" loading="lazy">
+          <div class="mem-caption">Beautiful moments 🌸</div>
+        </div>
+        <div class="mem-card">
+          <img src="assets/images/trophy-night.jpg" alt="Memory 4" loading="lazy">
+          <div class="mem-caption"> Hay Thumka 💛</div>
+        </div>
+      </div>
+
+      <div class="msg-section">
+        <p class="msg-section-label">And one last thing…</p>
+        <button class="msg-btn" id="msg-btn">
+          💌 &nbsp; A Message For You
+        </button>
+      </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div class="msg-modal" id="msg-modal" role="dialog" aria-modal="true" aria-label="Birthday message">
+      <div class="msg-card">
+        <button class="msg-close" id="msg-close" aria-label="Close message">✕</button>
+        <div class="msg-envelope" aria-hidden="true">💌</div>
+        <h2 class="msg-dear">Dear Prajwal,</h2>
+        <div class="msg-body">
+          <p>
+           To be Honest, I have said everything to you which a friend can say to another friend.
+           But I want to say one thing that you are a very special person in my life 
+           and I am really lucky to have a friend like you. You are the one who has always been there for me, 
+           through thick and thin, and I can't thank you enough for that.
+          </p>
+          <p>
+            Thank you for every late-night conversation, every shared laugh,
+            every moment where you showed up without being asked. You have made
+            my world so much brighter just by being a part of it.
+          </p>
+          <p>
+            I hope this birthday brings you every ounce of joy, Here's to you, to this year
+            ahead, and to every beautiful thing waiting for you around the corner.
+          </p>
+          <p class="msg-sign">
+            With so much warmth and so many good wishes,<br>
+            <strong>Someone who's genuinely glad you exist 🌟</strong>
+          </p>
+        </div>
+        <div class="msg-footer">🎂 &nbsp; Happy Birthday! &nbsp; 🎂</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
